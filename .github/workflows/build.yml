@@ -8,11 +8,14 @@ jobs:
       - name: Download and Compile mg
         run: |
           curl -LO https://github.com/troglobit/mg/releases/download/v5.0/mg-5.0.tar.gz
-          cd mg-4.8
+          tar -xzf mg-5.0.tar.gz
+          cd mg-5.0
           ./configure
           make
+
       - name: Upload Binary
         uses: actions/upload-artifact@v4
         with:
           name: mg-macos-binary
-          path: mg-4.8/src/mg
+          path: mg-5.0/src/mg
+
